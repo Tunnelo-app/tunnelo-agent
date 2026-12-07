@@ -15,9 +15,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/abiteman/tunnelo-agent/internal/detect"
-	"github.com/abiteman/tunnelo-agent/internal/register"
-	"github.com/abiteman/tunnelo-agent/internal/tunnel"
+	"github.com/Tunnelo-app/tunnelo-agent/internal/detect"
+	"github.com/Tunnelo-app/tunnelo-agent/internal/register"
+	"github.com/Tunnelo-app/tunnelo-agent/internal/tunnel"
 )
 
 // TunnelStatus mirrors the API contract's heartbeat tunnel object.

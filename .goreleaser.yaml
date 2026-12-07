@@ -27,34 +27,34 @@ checksum:
 
 dockers:
   - image_templates:
-      - ghcr.io/abiteman/tunnelo-agent:{{ .Version }}-amd64
+      - ghcr.io/tunnelo-app/tunnelo-agent:{{ .Version }}-amd64
     use: buildx
     dockerfile: Dockerfile.goreleaser
     build_flag_templates:
       - --platform=linux/amd64
-      - --label=org.opencontainers.image.source=https://github.com/abiteman/tunnelo-agent
+      - --label=org.opencontainers.image.source=https://github.com/Tunnelo-app/tunnelo-agent
       - --label=org.opencontainers.image.version={{ .Version }}
       - --label=org.opencontainers.image.licenses=Apache-2.0
   - image_templates:
-      - ghcr.io/abiteman/tunnelo-agent:{{ .Version }}-arm64
+      - ghcr.io/tunnelo-app/tunnelo-agent:{{ .Version }}-arm64
     goarch: arm64
     use: buildx
     dockerfile: Dockerfile.goreleaser
     build_flag_templates:
       - --platform=linux/arm64
-      - --label=org.opencontainers.image.source=https://github.com/abiteman/tunnelo-agent
+      - --label=org.opencontainers.image.source=https://github.com/Tunnelo-app/tunnelo-agent
       - --label=org.opencontainers.image.version={{ .Version }}
       - --label=org.opencontainers.image.licenses=Apache-2.0
 
 docker_manifests:
-  - name_template: ghcr.io/abiteman/tunnelo-agent:{{ .Version }}
+  - name_template: ghcr.io/tunnelo-app/tunnelo-agent:{{ .Version }}
     image_templates:
-      - ghcr.io/abiteman/tunnelo-agent:{{ .Version }}-amd64
-      - ghcr.io/abiteman/tunnelo-agent:{{ .Version }}-arm64
-  - name_template: ghcr.io/abiteman/tunnelo-agent:latest
+      - ghcr.io/tunnelo-app/tunnelo-agent:{{ .Version }}-amd64
+      - ghcr.io/tunnelo-app/tunnelo-agent:{{ .Version }}-arm64
+  - name_template: ghcr.io/tunnelo-app/tunnelo-agent:latest
     image_templates:
-      - ghcr.io/abiteman/tunnelo-agent:{{ .Version }}-amd64
-      - ghcr.io/abiteman/tunnelo-agent:{{ .Version }}-arm64
+      - ghcr.io/tunnelo-app/tunnelo-agent:{{ .Version }}-amd64
+      - ghcr.io/tunnelo-app/tunnelo-agent:{{ .Version }}-arm64
 
 changelog:
   sort: asc

@@ -10,8 +10,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/abiteman/tunnelo-agent/internal/config"
-	"github.com/abiteman/tunnelo-agent/internal/register"
+	"github.com/Tunnelo-app/tunnelo-agent/internal/config"
+	"github.com/Tunnelo-app/tunnelo-agent/internal/register"
 )
 
 // A setup-token registration repeats one enrollment secret on every retry,

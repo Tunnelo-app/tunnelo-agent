@@ -5,8 +5,8 @@ import (
 	"log/slog"
 	"testing"
 
-	"github.com/abiteman/tunnelo-agent/internal/config"
-	"github.com/abiteman/tunnelo-agent/internal/register"
+	"github.com/Tunnelo-app/tunnelo-agent/internal/config"
+	"github.com/Tunnelo-app/tunnelo-agent/internal/register"
 )
 
 // After a refused service change the old registration stays, so its

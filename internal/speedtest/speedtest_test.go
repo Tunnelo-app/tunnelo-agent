@@ -8,7 +8,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/abiteman/tunnelo-agent/internal/register"
+	"github.com/Tunnelo-app/tunnelo-agent/internal/register"
 )
 
 func TestRunMeasuresAndReports(t *testing.T) {

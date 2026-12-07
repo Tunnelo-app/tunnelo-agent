@@ -13,7 +13,7 @@
 #     -e TUNNELO_TOKEN=<your token> \
 #     -e TUNNELO_JELLYFIN_URL=http://<jellyfin-host>:8096 \
 #     -v tunnelo-agent:/var/lib/tunnelo-agent \
-#     ghcr.io/abiteman/tunnelo-agent:latest
+#     ghcr.io/tunnelo-app/tunnelo-agent:latest
 
 FROM golang:1.24 AS build
 WORKDIR /src

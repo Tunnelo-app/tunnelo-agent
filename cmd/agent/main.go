@@ -23,12 +23,12 @@ import (
 	"golang.org/x/sync/errgroup"
 	"golang.zx2c4.com/wireguard/wgctrl/wgtypes"
 
-	"github.com/abiteman/tunnelo-agent/internal/config"
-	"github.com/abiteman/tunnelo-agent/internal/detect"
-	"github.com/abiteman/tunnelo-agent/internal/heartbeat"
-	"github.com/abiteman/tunnelo-agent/internal/register"
-	"github.com/abiteman/tunnelo-agent/internal/speedtest"
-	"github.com/abiteman/tunnelo-agent/internal/tunnel"
+	"github.com/Tunnelo-app/tunnelo-agent/internal/config"
+	"github.com/Tunnelo-app/tunnelo-agent/internal/detect"
+	"github.com/Tunnelo-app/tunnelo-agent/internal/heartbeat"
+	"github.com/Tunnelo-app/tunnelo-agent/internal/register"
+	"github.com/Tunnelo-app/tunnelo-agent/internal/speedtest"
+	"github.com/Tunnelo-app/tunnelo-agent/internal/tunnel"
 )
 
 // version is injected by goreleaser at build time.

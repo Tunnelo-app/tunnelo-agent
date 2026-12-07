@@ -1,4 +1,4 @@
-module github.com/abiteman/tunnelo-agent
+module github.com/Tunnelo-app/tunnelo-agent
 
 go 1.24.7
 
