@@ -1,6 +1,6 @@
 # Tunnelo Agent
 
-Give your Jellyfin server a public address like `https://your-name.tunnelo.io`
+Give your Jellyfin server a public address like `https://your-name.tunnelo.app`
 — no port forwarding, no dynamic DNS, no reverse proxy, no certificate
 wrangling.
 
@@ -34,7 +34,7 @@ block inbound ports.
 Worth being explicit, since this thing runs on your media server:
 
 - The tunnel is **restricted to your Jellyfin port**. The gateway routes
-  `your-name.tunnelo.io` to exactly one port on the tunnel; the peer's
+  `your-name.tunnelo.app` to exactly one port on the tunnel; the peer's
   `allowed_ips` covers only the gateway itself. It is not a general-purpose
   VPN into your network.
 - Traffic to your subdomain is **end-to-end between viewers and your
@@ -52,7 +52,7 @@ our word for any of the above.
 
 ## Install
 
-You need a token from your [Tunnelo dashboard](https://api.tunnelo.io) first.
+You need a token from your [Tunnelo dashboard](https://tunnelo.app) first.
 It's used once, at registration.
 
 ### Docker
@@ -182,7 +182,7 @@ Every flag has an environment variable; flags win.
 | `--services` | `TUNNELO_SERVICES` | — | Expose several services: `IP:PORT,IP:PORT` or `IP:PORT,PORT,PORT` (bare ports inherit the first host). Overrides `--service-url` |
 | `--health-path` | `TUNNELO_HEALTH_PATH` | `/` | Path probed for reachability; any HTTP answer counts as up |
 | `--service-type` | `TUNNELO_SERVICE_TYPE` | autodetect | Display name for the dashboard (`jellyfin`, `navidrome`, …) |
-| `--gateway-url` | `TUNNELO_GATEWAY_URL` | `https://api.tunnelo.io` | Gateway API |
+| `--gateway-url` | `TUNNELO_GATEWAY_URL` | `https://api.tunnelo.app` | Gateway API |
 | `--state-dir` | `TUNNELO_STATE_DIR` | `/var/lib/tunnelo-agent` | Credentials + private key |
 | `--interface` | `TUNNELO_INTERFACE` | `tunnelo0` | WireGuard interface name |
 | `--mtu` | `TUNNELO_MTU` | gateway-provided (1280) | Tunnel MTU override; lower it if pages/streams stall on a connected tunnel (MTU black hole) |

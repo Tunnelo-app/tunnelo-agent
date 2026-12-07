@@ -10,7 +10,7 @@
   <Support>https://github.com/Tunnelo-app/tunnelo-agent/issues</Support>
   <Project>https://github.com/Tunnelo-app/tunnelo-agent</Project>
   <Overview>
-    Tunnelo gives your Jellyfin server a public https://your-name.tunnelo.io
+    Tunnelo gives your Jellyfin server a public https://your-name.tunnelo.app
     address with no port forwarding, no dynamic DNS, and no reverse proxy
     setup. This agent keeps an outbound WireGuard tunnel to the Tunnelo
     gateway and relays only your Jellyfin port over it.
