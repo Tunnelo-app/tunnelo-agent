@@ -59,7 +59,7 @@ type Config struct {
 	LogLevel    slog.Level
 }
 
-const defaultGatewayURL = "https://api.tunnelo.io"
+const defaultGatewayURL = "https://api.tunnelo.app"
 
 // Load parses args (excluding the program name) into a Config.
 func Load(args []string) (*Config, error) {

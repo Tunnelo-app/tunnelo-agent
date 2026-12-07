@@ -15,13 +15,13 @@ func validResponse() map[string]any {
 	return map[string]any{
 		"agent_id":     "agt_test",
 		"agent_secret": "as_secret",
-		"subdomain":    "brave-otter.tunnelo.io",
+		"subdomain":    "brave-otter.tunnelo.app",
 		"wireguard": map[string]any{
 			"address": "10.66.0.7/32",
 			"mtu":     1280,
 			"peer": map[string]any{
 				"public_key":                   "gwpubkey=",
-				"endpoint":                     "gw1.tunnelo.io:51820",
+				"endpoint":                     "gw1.tunnelo.app:51820",
 				"allowed_ips":                  []string{"10.66.0.1/32"},
 				"persistent_keepalive_seconds": 25,
 			},
@@ -29,7 +29,7 @@ func validResponse() map[string]any {
 		"service_port":               8096,
 		"heartbeat_interval_seconds": 60,
 		"speedtest": map[string]any{
-			"upload_url":  "https://gw1.tunnelo.io/v1/speedtest/sink",
+			"upload_url":  "https://gw1.tunnelo.app/v1/speedtest/sink",
 			"size_bytes":  33554432,
 			"max_seconds": 15,
 		},
@@ -73,7 +73,7 @@ func TestRegisterSuccess(t *testing.T) {
 	if resp.AgentID != "agt_test" || resp.AgentSecret != "as_secret" {
 		t.Errorf("credentials = %q/%q", resp.AgentID, resp.AgentSecret)
 	}
-	if resp.WireGuard.Peer.Endpoint != "gw1.tunnelo.io:51820" {
+	if resp.WireGuard.Peer.Endpoint != "gw1.tunnelo.app:51820" {
 		t.Errorf("peer endpoint = %q", resp.WireGuard.Peer.Endpoint)
 	}
 	if resp.HeartbeatInterval != 60 {

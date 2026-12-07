@@ -7,7 +7,7 @@ import (
 
 func TestWgQuickConfig(t *testing.T) {
 	s := &State{
-		Subdomain:   "brave-otter.tunnelo.io",
+		Subdomain:   "brave-otter.tunnelo.app",
 		PrivateKey:  "privkey=",
 		ServicePort: 8096,
 		WireGuard: WireGuardConfig{
@@ -15,7 +15,7 @@ func TestWgQuickConfig(t *testing.T) {
 			MTU:     1280,
 			Peer: Peer{
 				PublicKey:           "gwpubkey=",
-				Endpoint:            "gw1.tunnelo.io:51820",
+				Endpoint:            "gw1.tunnelo.app:51820",
 				AllowedIPs:          []string{"10.66.0.1/32", "fd66::1/128"},
 				PersistentKeepalive: 25,
 			},
@@ -30,10 +30,10 @@ func TestWgQuickConfig(t *testing.T) {
 		"MTU = 1280",
 		"[Peer]",
 		"PublicKey = gwpubkey=",
-		"Endpoint = gw1.tunnelo.io:51820",
+		"Endpoint = gw1.tunnelo.app:51820",
 		"AllowedIPs = 10.66.0.1/32, fd66::1/128",
 		"PersistentKeepalive = 25",
-		"brave-otter.tunnelo.io",
+		"brave-otter.tunnelo.app",
 		"port 8096",
 	} {
 		if !strings.Contains(got, want) {
