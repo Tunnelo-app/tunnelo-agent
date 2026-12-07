@@ -125,10 +125,23 @@ is installed.
 
 ### Unraid
 
-Search for **tunnelo-agent** in Community Applications (template in
-[`unraid/`](unraid/)), paste your token, and set the Jellyfin URL to your
-server's LAN IP, e.g. `http://192.168.1.100:8096`. The template presets the
-`NET_ADMIN` capability and `/dev/net/tun` device.
+Search for **tunnelo-agent** in Community Applications, paste your token,
+and set **Service URL** to your server's LAN IP, e.g.
+`http://192.168.1.100:8096` (or fill **Services** to expose several at once).
+The template presets the `NET_ADMIN` capability and `/dev/net/tun` device and
+keeps the agent's state in `/mnt/user/appdata/tunnelo-agent`.
+
+Until the listing is live, install the template by hand from the Unraid
+terminal, then pick **tunnelo-agent** under *Docker → Add Container →
+Template*:
+
+```sh
+curl -fsSL -o /boot/config/plugins/dockerMan/templates-user/my-tunnelo-agent.xml \
+  https://raw.githubusercontent.com/Tunnelo-app/tunnelo-agent/main/unraid/tunnelo-agent.xml
+```
+
+The template lives in [`unraid/`](unraid/); [`ca_profile.xml`](ca_profile.xml)
+is the Community Applications repository profile.
 
 ### Already running WireGuard? (advanced)
 
