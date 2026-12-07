@@ -64,7 +64,7 @@ docker run -d --name tunnelo-agent \
   -e TUNNELO_TOKEN=<your token> \
   -e TUNNELO_SERVICE_URL=http://<service-host>:8096 \
   -v tunnelo-agent:/var/lib/tunnelo-agent \
-  ghcr.io/abiteman/tunnelo-agent:latest
+  ghcr.io/tunnelo-app/tunnelo-agent:latest
 ```
 
 - `NET_ADMIN` + `/dev/net/tun` are required to create the WireGuard
@@ -91,7 +91,7 @@ docker run -d --name tunnelo-agent \
 ### Bare metal (systemd)
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/abiteman/tunnelo-agent/main/install.sh | sudo TUNNELO_TOKEN=<your token> sh
+curl -fsSL https://raw.githubusercontent.com/Tunnelo-app/tunnelo-agent/main/install.sh | sudo TUNNELO_TOKEN=<your token> sh
 ```
 
 Installs `/usr/local/bin/tunnelo-agent` and a hardened systemd unit
@@ -104,7 +104,7 @@ one tunnel, pass `TUNNELO_SERVICES` (a `host:port` comma list; bare ports
 reuse the first host) — the installer persists it to the env file:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/abiteman/tunnelo-agent/main/install.sh \
+curl -fsSL https://raw.githubusercontent.com/Tunnelo-app/tunnelo-agent/main/install.sh \
   | sudo TUNNELO_TOKEN=<your token> TUNNELO_SERVICES=127.0.0.1:8096,7878,8989 sh
 ```
 
@@ -115,7 +115,7 @@ services on this machine; use a LAN IP for services on another box.
 credentials, so a reinstall resumes the same registration:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/abiteman/tunnelo-agent/main/install.sh | sudo TUNNELO_UNINSTALL=1 sh
+curl -fsSL https://raw.githubusercontent.com/Tunnelo-app/tunnelo-agent/main/install.sh | sudo TUNNELO_UNINSTALL=1 sh
 # or, with the script downloaded:  sudo ./install.sh --uninstall
 ```
 
@@ -143,7 +143,7 @@ docker run -d --name tunnelo-agent \
   -e TUNNELO_TUNNEL_MODE=external \
   -e TUNNELO_SERVICE_URL=http://<service-host>:8096 \
   -v tunnelo-agent:/var/lib/tunnelo-agent \
-  ghcr.io/abiteman/tunnelo-agent:latest
+  ghcr.io/tunnelo-app/tunnelo-agent:latest
 ```
 
 Note what's missing: **no `NET_ADMIN`, no `/dev/net/tun`** — in this mode
@@ -224,7 +224,7 @@ go build ./cmd/agent
 
 Releases are built by [goreleaser](.goreleaser.yaml) via GitHub Actions:
 tagged versions publish static linux amd64/arm64 binaries and a multi-arch
-distroless image at `ghcr.io/abiteman/tunnelo-agent`.
+distroless image at `ghcr.io/tunnelo-app/tunnelo-agent`.
 
 The gateway API this agent speaks is documented in
 [`docs/API.md`](docs/API.md).

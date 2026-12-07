@@ -77,7 +77,7 @@ The agent runs entirely on the router and handles the forwarding hop itself.
 # On the router (as root). Pick the arch that matches `uname -m`.
 ARCH=amd64   # or arm64
 cd /tmp
-wget -O tunnelo.tgz "https://github.com/abiteman/tunnelo-agent/releases/latest/download/tunnelo-agent_linux_${ARCH}.tar.gz"
+wget -O tunnelo.tgz "https://github.com/Tunnelo-app/tunnelo-agent/releases/latest/download/tunnelo-agent_linux_${ARCH}.tar.gz"
 tar -xzf tunnelo.tgz tunnelo-agent
 install -m 0755 tunnelo-agent /usr/bin/tunnelo-agent
 ```
@@ -166,7 +166,7 @@ docker run --rm -v tunnelo-agent:/var/lib/tunnelo-agent \
   -e TUNNELO_TUNNEL_MODE=external \
   -e TUNNELO_GATEWAY_URL=https://api.<your-domain> \
   -e TUNNELO_SERVICE_URL=http://<jellyfin-lan-ip>:8096 \
-  ghcr.io/abiteman/tunnelo-agent:latest
+  ghcr.io/tunnelo-app/tunnelo-agent:latest
 ```
 
 It prints the path to a `wg-quick` config (`tunnelo-wg.conf`) and keeps

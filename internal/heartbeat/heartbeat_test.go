@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/abiteman/tunnelo-agent/internal/detect"
-	"github.com/abiteman/tunnelo-agent/internal/tunnel"
+	"github.com/Tunnelo-app/tunnelo-agent/internal/detect"
+	"github.com/Tunnelo-app/tunnelo-agent/internal/tunnel"
 )
 
 func newSender(t *testing.T, gatewayURL, jellyfinURL string) *Sender {

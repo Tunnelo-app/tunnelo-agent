@@ -3,7 +3,7 @@
 # and sets it up as a systemd service.
 #
 # Usage (one-liner from the README):
-#   curl -fsSL https://raw.githubusercontent.com/abiteman/tunnelo-agent/main/install.sh | sudo TUNNELO_TOKEN=<token> sh
+#   curl -fsSL https://raw.githubusercontent.com/Tunnelo-app/tunnelo-agent/main/install.sh | sudo TUNNELO_TOKEN=<token> sh
 #
 # Or download first and run:
 #   sudo ./install.sh <token>
@@ -12,11 +12,11 @@
 #
 # Uninstall (removes the service + binary, keeps the token/credentials so a
 # reinstall resumes cleanly; add --purge / TUNNELO_PURGE=1 to wipe those too):
-#   curl -fsSL https://raw.githubusercontent.com/abiteman/tunnelo-agent/main/install.sh | sudo TUNNELO_UNINSTALL=1 sh
+#   curl -fsSL https://raw.githubusercontent.com/Tunnelo-app/tunnelo-agent/main/install.sh | sudo TUNNELO_UNINSTALL=1 sh
 #   sudo ./install.sh --uninstall [--purge]
 set -eu
 
-REPO="abiteman/tunnelo-agent"
+REPO="Tunnelo-app/tunnelo-agent"
 BIN_DIR="/usr/local/bin"
 CONFIG_DIR="/etc/tunnelo-agent"
 ENV_FILE="${CONFIG_DIR}/agent.env"
@@ -119,7 +119,7 @@ fi
 cat > "$UNIT_FILE" <<'EOF'
 [Unit]
 Description=Tunnelo agent (WireGuard tunnel for remote Jellyfin access)
-Documentation=https://github.com/abiteman/tunnelo-agent
+Documentation=https://github.com/Tunnelo-app/tunnelo-agent
 After=network-online.target
 Wants=network-online.target
 
