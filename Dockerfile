@@ -11,7 +11,7 @@
 #   docker run -d --name tunnelo-agent \
 #     --cap-add=NET_ADMIN --device /dev/net/tun \
 #     -e TUNNELO_TOKEN=<your token> \
-#     -e TUNNELO_JELLYFIN_URL=http://<jellyfin-host>:8096 \
+#     -e TUNNELO_SERVICE_URL=http://<service-host>:8096 \
 #     -v tunnelo-agent:/var/lib/tunnelo-agent \
 #     ghcr.io/tunnelo-app/tunnelo-agent:latest
 
