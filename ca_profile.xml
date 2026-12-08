@@ -2,6 +2,6 @@
 <CommunityApplications>
   <Profile>Official Unraid template for the Tunnelo agent. Tunnelo gives a self-hosted server such as Jellyfin a public https://your-name.tunnelo.app address over an outbound WireGuard tunnel, with no port forwarding, dynamic DNS or reverse proxy. Report problems on the GitHub issues page linked below.</Profile>
   <Icon>https://raw.githubusercontent.com/Tunnelo-app/tunnelo-agent/main/unraid/icon.png</Icon>
-  <WebPage>https://tunnelo.app</WebPage>
+  <WebPage>https://tunnelo.app/?utm_source=unraid&amp;utm_medium=community_apps</WebPage>
   <Forum>https://github.com/Tunnelo-app/tunnelo-agent/issues</Forum>
 </CommunityApplications>

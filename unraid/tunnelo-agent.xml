@@ -7,7 +7,7 @@
   <Shell>none</Shell>
   <Privileged>false</Privileged>
   <Support>https://github.com/Tunnelo-app/tunnelo-agent/issues</Support>
-  <Project>https://tunnelo.app</Project>
+  <Project>https://tunnelo.app/?utm_source=unraid&amp;utm_medium=community_apps</Project>
   <ReadMe>https://github.com/Tunnelo-app/tunnelo-agent#readme</ReadMe>
   <Overview>Tunnelo gives your self-hosted server a public https://your-name.tunnelo.app address with no port forwarding, no dynamic DNS and no reverse proxy to set up. Works behind CGNAT and ISPs that block inbound ports.[br][br]
 The agent keeps an outbound WireGuard tunnel to the Tunnelo gateway and relays only the ports you choose (Jellyfin by default, or several services such as Jellyfin, Radarr and Sonarr). TLS certificates are handled for you.[br][br]
