@@ -133,7 +133,12 @@ func Load(args []string) (*Config, error) {
 
 // parseServices parses "IP:PORT,IP:PORT,…" or the shorthand "IP:PORT,PORT,…"
 // where a bare port inherits the most recent host. The first entry is the
-// primary. Every entry becomes an http:// service probed at healthPath.
+// primary. An entry may also be written as a URL ("http://IP:PORT" or
+// "https://IP:PORT", optionally with a trailing slash), the way the single
+// Service URL is written; the scheme then sets the probe scheme and, when the
+// port is left out, the default port (80 or 443), exactly as for
+// TUNNELO_SERVICE_URL. Every other entry, bare ports included, is an http://
+// service. All entries are probed at healthPath.
 func parseServices(raw, healthPath string) ([]ServiceSpec, error) {
 	tokens := strings.Split(raw, ",")
 	specs := make([]ServiceSpec, 0, len(tokens))
@@ -144,8 +149,14 @@ func parseServices(raw, healthPath string) ([]ServiceSpec, error) {
 		if tok == "" {
 			continue
 		}
+		scheme := "http"
 		var portStr string
-		if h, p, err := net.SplitHostPort(tok); err == nil {
+		if s, h, p, ok, err := splitServiceURL(tok); ok {
+			if err != nil {
+				return nil, err
+			}
+			scheme, host, portStr = s, h, p
+		} else if h, p, err := net.SplitHostPort(strings.TrimSuffix(tok, "/")); err == nil {
 			host, portStr = h, p
 		} else if isAllDigits(tok) {
 			if host == "" {
@@ -153,7 +164,7 @@ func parseServices(raw, healthPath string) ([]ServiceSpec, error) {
 			}
 			portStr = tok
 		} else {
-			return nil, fmt.Errorf("TUNNELO_SERVICES: %q is not host:port or a bare port", tok)
+			return nil, fmt.Errorf("TUNNELO_SERVICES: %q is not host:port or a bare port (e.g. 192.168.1.100:8096,7878)", tok)
 		}
 		port, err := strconv.Atoi(portStr)
 		if err != nil || port < 1 || port > 65535 {
@@ -169,7 +180,7 @@ func parseServices(raw, healthPath string) ([]ServiceSpec, error) {
 			Host: host,
 			Port: port,
 			// net.JoinHostPort brackets IPv6 hosts so the probe URL is valid.
-			URL:        "http://" + net.JoinHostPort(host, portStr),
+			URL:        scheme + "://" + net.JoinHostPort(host, portStr),
 			HealthPath: healthPath,
 		})
 	}
@@ -177,6 +188,34 @@ func parseServices(raw, healthPath string) ([]ServiceSpec, error) {
 		return nil, fmt.Errorf("TUNNELO_SERVICES is empty")
 	}
 	return specs, nil
+}
+
+// splitServiceURL handles a TUNNELO_SERVICES entry written as a URL. ok is
+// false when tok has no http:// or https:// prefix (any case), so the caller
+// falls back to the host:port grammar. A URL entry may end in "/" but carry no
+// other path, query, fragment or user info, since the tunnel relays a whole
+// port, not a path. A missing port defaults to 80 for http and 443 for https.
+func splitServiceURL(tok string) (scheme, host, port string, ok bool, err error) {
+	lower := strings.ToLower(tok)
+	if !strings.HasPrefix(lower, "http://") && !strings.HasPrefix(lower, "https://") {
+		return "", "", "", false, nil
+	}
+	u, perr := url.Parse(tok)
+	if perr != nil || u.Hostname() == "" {
+		return "", "", "", true, fmt.Errorf("TUNNELO_SERVICES: %q is not a valid address (want host:port, e.g. 192.168.1.100:8096)", tok)
+	}
+	if (u.Path != "" && u.Path != "/") || u.RawQuery != "" || u.Fragment != "" || u.User != nil {
+		return "", "", "", true, fmt.Errorf("TUNNELO_SERVICES: %q has a path — each entry is just host:port, e.g. %s", tok, u.Host)
+	}
+	scheme = strings.ToLower(u.Scheme) // url.Parse already lowercases; keep it explicit
+	port = u.Port()
+	if port == "" {
+		port = "80"
+		if scheme == "https" {
+			port = "443"
+		}
+	}
+	return scheme, u.Hostname(), port, true, nil
 }
 
 // specFromURL builds the single-service spec from a full service URL.

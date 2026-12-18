@@ -192,7 +192,7 @@ Every flag has an environment variable; flags win.
 |---|---|---|---|
 | `--token` | `TUNNELO_TOKEN` | — | One-time setup token (only until first registration) |
 | `--service-url` | `TUNNELO_SERVICE_URL` | `http://127.0.0.1:8096` | Where to reach the exposed service |
-| `--services` | `TUNNELO_SERVICES` | — | Expose several services: `IP:PORT,IP:PORT` or `IP:PORT,PORT,PORT` (bare ports inherit the first host). Overrides `--service-url` |
+| `--services` | `TUNNELO_SERVICES` | — | Expose several services: `IP:PORT,IP:PORT` or `IP:PORT,PORT,PORT` (bare ports inherit the first host). An `http://` or `https://` prefix is optional. Overrides `--service-url` |
 | `--health-path` | `TUNNELO_HEALTH_PATH` | `/` | Path probed for reachability; any HTTP answer counts as up |
 | `--service-type` | `TUNNELO_SERVICE_TYPE` | autodetect | Display name for the dashboard (`jellyfin`, `navidrome`, …) |
 | `--gateway-url` | `TUNNELO_GATEWAY_URL` | `https://api.tunnelo.app` | Gateway API |
